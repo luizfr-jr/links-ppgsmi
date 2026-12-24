@@ -1,0 +1,17 @@
+{
+  "name": "PPGSMI · NinMaHub – Central de Links e Informações",
+  "short_name": "PPGSMI UFN",
+  "description": "Portal de acesso rápido a sistemas, templates PTT, documentos acadêmicos, identidade visual e canais oficiais do PPGSMI e NinMaHub – Universidade Franciscana.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f8fc",
+  "theme_color": "#5fc3ad",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

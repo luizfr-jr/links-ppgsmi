@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPGSMI · NinMaHub — Central de Links e Informações | UFN</title>
+    <meta
+      name="description"
+      content="Portal de acesso rápido para docentes e discentes do Programa de Pós-Graduação em Saúde Materno Infantil (PPGSMI) e NinMaHub da Universidade Franciscana (UFN)."
+    />
+    <meta name="theme-color" content="#5fc3ad" />
+    <meta property="og:title" content="PPGSMI · NinMaHub — Central de Links e Informações" />
+    <meta
+      property="og:description"
+      content="Sistema de Templates PTT, Google Drive acadêmico, Marca PPGSMI, Ferramentas de IA e canais oficiais da Universidade Franciscana."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="portal-header" aria-label="Identidade institucional PPGSMI e NinMaHub">
+        <div class="brand-lockup">
+          <div class="brand-logos">
+            <div class="logo-ppgsmi-wrap">
+              <img
+                src="./assets/logo-ppgsmi.png"
+                alt="Programa de Pós-Graduação em Saúde Materno Infantil — Mestrado e Doutorado"
+                class="logo-ppgsmi"
+                width="190"
+                height="54"
+              />
+            </div>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <div class="logo-ninma-wrap">
+              <img
+                src="./assets/logo-ninma.png"
+                alt="NinMaHub — Núcleo de Inovação Materno Infantil UFN"
+                class="logo-ninma"
+                width="72"
+                height="42"
+              />
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              id="btn-share-portal"
+              class="btn-utility"
+              aria-label="Compartilhar este portal"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Compartilhar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-copy">
+          <h1>Central de Links e Informações</h1>
+          <p>
+            Acesso prático a sistemas, templates de PTT, acervo acadêmico, identidade visual e
+            canais oficiais para professores e alunos do PPGSMI · Universidade Franciscana.
+          </p>
+        </div>
+      </header>
+
+      <main id="portal-main">
+        <section class="toolbar" aria-label="Busca e filtros de links">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="portal-search" class="sr-only">Buscar links ou documentos</label>
+            <input
+              id="portal-search"
+              class="search-input"
+              type="search"
+              placeholder="Buscar por template PTT, Drive, marca, IA ou rede social..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="btn-clear-search"
+              class="search-clear"
+              aria-label="Limpar busca"
+              hidden
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div
+            id="category-filters"
+            class="filter-tabs"
+            role="group"
+            aria-label="Filtrar por categoria"
+          ></div>
+        </section>
+
+        <!-- Destaque principal: Sistema de Templates PTT (NinMaHub) -->
+        <section
+          id="featured-section"
+          class="featured-section"
+          aria-label="Acesso em destaque"
+        ></section>
+
+        <!-- Seções organizadas de links -->
+        <div id="link-sections" class="link-sections"></div>
+
+        <!-- Estado vazio para buscas sem correspondência -->
+        <section id="empty-state" class="empty-state" hidden aria-live="polite">
+          <h3>Nenhum link encontrado</h3>
+          <p>Tente buscar por outro termo como “PTT”, “Drive”, “Marca” ou “Instagram”.</p>
+          <button type="button" id="btn-reset-filters" class="btn-reset">
+            Mostrar todos os links
+          </button>
+        </section>
+
+        <!-- Informações úteis da Secretaria Stricto Sensu -->
+        <section
+          id="secretariat-section"
+          class="secretariat-card"
+          aria-label="Atendimento da Secretaria"
+        ></section>
+      </main>
+
+      <footer class="portal-footer">
+        <div class="footer-left">
+          <a
+            href="https://www.ufn.edu.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Universidade Franciscana"
+          >
+            <img
+              src="./assets/logo-ufn.png"
+              alt="Universidade Franciscana — UFN"
+              class="logo-ufn"
+              width="72"
+              height="30"
+            />
+          </a>
+          <div class="footer-meta">
+            <strong>Programa de Pós-Graduação em Saúde Materno Infantil</strong><br />
+            Mestrado e Doutorado Profissional · NinMaHub · Santa Maria – RS
+          </div>
+        </div>
+
+        <div class="footer-signature" aria-label="Paleta PPGSMI e NinMaHub">
+          <span>PPGSMI · NinMaHub</span>
+          <span class="brand-dots-mini" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="portal-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data/links.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
