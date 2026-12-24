@@ -995,9 +995,17 @@ a.contact-item:hover {
   gap: 14px;
 }
 
+.footer-left > a {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
 .logo-ufn {
   height: 30px;
   width: auto;
+  max-width: none;
+  flex-shrink: 0;
   object-fit: contain;
 }
 
