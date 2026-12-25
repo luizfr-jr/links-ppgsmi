@@ -156,11 +156,11 @@ window.PPGSMI_PORTAL_DATA = {
           title: "YouTube – PPGSMI",
           description:
             "Aulas abertas, seminários, palestras e produções audiovisuais do PPGSMI.",
-          url: "https://youtube.com/@mestradoprofissionalsaudem1924?si=O6G7ii9bfjH4bwDz",
-          domain: "youtube.com",
+          url: "https://youtube.com/@ppgsmi-ufn?si=gx91O2GdHqDO4j8i",
+          domain: "youtube.com/@ppgsmi-ufn",
           icon: "youtube",
           accent: "rose",
-          keywords: ["youtube", "videos", "aulas", "palestras", "canal", "gravacoes"]
+          keywords: ["youtube", "videos", "aulas", "palestras", "canal", "gravacoes", "ppgsmi-ufn"]
         },
         {
           id: "facebook-ppgsmi",
@@ -172,6 +172,17 @@ window.PPGSMI_PORTAL_DATA = {
           icon: "facebook",
           accent: "purple",
           keywords: ["facebook", "face", "pagina", "comunicados", "social"]
+        },
+        {
+          id: "linkedin-ppgsmi",
+          title: "LinkedIn – PPGSMI",
+          description:
+            "Página institucional com produção científica, parcerias, eventos e rede de egressos.",
+          url: "https://www.linkedin.com/company/ppgsmi-programa-de-p%C3%B3s-gradua%C3%A7%C3%A3o-em-sa%C3%BAde-materno-infantil/",
+          domain: "linkedin.com/company/ppgsmi",
+          icon: "linkedin",
+          accent: "teal",
+          keywords: ["linkedin", "rede profissional", "egressos", "parcerias", "social", "institucional"]
         }
       ]
     }

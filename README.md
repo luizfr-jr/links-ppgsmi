@@ -5,7 +5,7 @@ Portal institucional de acesso rápido para docentes e discentes do **Programa d
 ## Recursos incluídos
 
 - **Destaque principal:** Sistema de Templates PTT (`https://template-ptt.app.ufn.edu.br/`)
-- **Todos os links do Linktree oficial:** Google Drive do PPGSMI, Marca PPGSMI, Ferramentas de IA, Instagram, YouTube e Facebook
+- **Todos os links do Linktree oficial + LinkedIn:** Google Drive do PPGSMI, Marca PPGSMI, Ferramentas de IA, Instagram, YouTube, Facebook e LinkedIn
 - **Página oficial UFN & Secretaria Stricto Sensu:** endereço, horário, e-mail e WhatsApp
 - **Praticidade:** busca instantânea (sem distinção de acentos), filtros por categoria, cópia rápida de cada link com um clique e botão de compartilhamento
 - **Identidade visual unificada:** cores e logotipos oficiais do PPGSMI, NinMaHub e UFN
@@ -22,7 +22,7 @@ Edite apenas o arquivo `data/links.js`. Cada seção e link segue o padrão:
   description: "Descrição breve para alunos e professores.",
   url: "https://exemplo.ufn.edu.br/",
   domain: "exemplo.ufn.edu.br",
-  icon: "folder", // folder | brand | sparkles | university | instagram | youtube | facebook
+  icon: "folder", // folder | brand | sparkles | university | instagram | youtube | facebook | linkedin
   accent: "teal", // rose | teal | purple | amber
   keywords: ["palavra-chave"]
 }
