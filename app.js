@@ -370,6 +370,144 @@
     copyToClipboard(shareUrl, "Endereço do portal copiado!");
   });
 
+  /* ========================================================================
+     PWA — Service Worker e Instalação como Aplicativo (Android + iOS)
+     ======================================================================== */
+
+  const PWA_DISMISS_KEY = "ppgsmi_pwa_banner_dismissed_at";
+  const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
+
+  const pwaEls = {
+    installBtn: document.getElementById("btn-install-app"),
+    banner: document.getElementById("pwa-install-banner"),
+    bannerInstall: document.getElementById("btn-banner-install"),
+    bannerDismiss: document.getElementById("btn-banner-dismiss"),
+    iosModal: document.getElementById("ios-install-modal"),
+    iosClose: document.getElementById("btn-close-ios-modal"),
+    iosOk: document.getElementById("btn-ios-modal-ok")
+  };
+
+  let deferredInstallPrompt = null;
+
+  function isAppInstalled() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isIosDevice() {
+    const ua = window.navigator.userAgent || "";
+    return (
+      /iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    );
+  }
+
+  function wasBannerDismissedRecently() {
+    try {
+      const ts = Number(localStorage.getItem(PWA_DISMISS_KEY) || 0);
+      return ts > 0 && Date.now() - ts < DISMISS_COOLDOWN_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function markBannerDismissed() {
+    try {
+      localStorage.setItem(PWA_DISMISS_KEY, String(Date.now()));
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  function openIosModal() {
+    if (!pwaEls.iosModal) return;
+    pwaEls.iosModal.hidden = false;
+    pwaEls.iosClose?.focus();
+  }
+
+  function closeIosModal() {
+    if (!pwaEls.iosModal) return;
+    pwaEls.iosModal.hidden = true;
+  }
+
+  function hideInstallPrompts() {
+    if (pwaEls.installBtn) pwaEls.installBtn.hidden = true;
+    if (pwaEls.banner) pwaEls.banner.hidden = true;
+    closeIosModal();
+  }
+
+  async function triggerInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          hideInstallPrompts();
+        }
+      } finally {
+        deferredInstallPrompt = null;
+      }
+      return;
+    }
+
+    if (isIosDevice()) {
+      if (pwaEls.banner) pwaEls.banner.hidden = true;
+      openIosModal();
+    }
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        /* silencioso caso ambiente não suporte SW */
+      });
+    });
+  }
+
+  if (!isAppInstalled()) {
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (pwaEls.installBtn) pwaEls.installBtn.hidden = false;
+      if (pwaEls.banner && !wasBannerDismissedRecently()) {
+        pwaEls.banner.hidden = false;
+      }
+    });
+
+    if (isIosDevice()) {
+      if (pwaEls.installBtn) pwaEls.installBtn.hidden = false;
+      if (pwaEls.banner && !wasBannerDismissedRecently()) {
+        pwaEls.banner.hidden = false;
+      }
+    }
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    hideInstallPrompts();
+    showToast("App PPGSMI instalado na tela inicial!");
+  });
+
+  pwaEls.installBtn?.addEventListener("click", triggerInstall);
+  pwaEls.bannerInstall?.addEventListener("click", triggerInstall);
+  pwaEls.bannerDismiss?.addEventListener("click", () => {
+    if (pwaEls.banner) pwaEls.banner.hidden = true;
+    markBannerDismissed();
+  });
+
+  pwaEls.iosClose?.addEventListener("click", closeIosModal);
+  pwaEls.iosOk?.addEventListener("click", closeIosModal);
+  pwaEls.iosModal?.addEventListener("click", (event) => {
+    if (event.target === pwaEls.iosModal) closeIosModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && pwaEls.iosModal && !pwaEls.iosModal.hidden) {
+      closeIosModal();
+    }
+  });
+
   /* Inicialização */
   renderSecretariat();
   render();

@@ -9,6 +9,7 @@ Portal institucional de acesso rápido para docentes e discentes do **Programa d
 - **Página oficial UFN & Secretaria Stricto Sensu:** endereço, horário, e-mail e WhatsApp
 - **Praticidade:** busca instantânea (sem distinção de acentos), filtros por categoria, cópia rápida de cada link com um clique e botão de compartilhamento
 - **Identidade visual unificada:** cores e logotipos oficiais do PPGSMI, NinMaHub e UFN
+- **Instalável como aplicativo (PWA):** Service Worker, ícones próprios (192px, 512px, maskable e Apple Touch 180px), instalação nativa no Android/Chrome e guia rápido para iOS Safari
 - **Zero dependências externas de build:** HTML, CSS e JavaScript puros para carregamento instantâneo e deploy direto na Vercel
 
 ## Como atualizar os links

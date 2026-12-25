@@ -1053,6 +1053,264 @@ a.contact-item:hover {
   background: var(--brand-purple);
 }
 
+.btn-utility--install {
+  background: var(--brand-teal-soft);
+  border-color: rgba(95, 195, 173, 0.45);
+  color: var(--brand-teal-deep);
+}
+
+.btn-utility--install svg {
+  color: var(--brand-teal-deep);
+}
+
+.btn-utility--install:hover {
+  background: #d2f0e8;
+  border-color: var(--brand-teal);
+}
+
+.btn-utility[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Banner de Instalação PWA e Modal iOS
+   ========================================================================== */
+
+.pwa-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 620px;
+  z-index: 90;
+}
+
+.pwa-banner[hidden] {
+  display: none;
+}
+
+.pwa-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(95, 195, 173, 0.42);
+  box-shadow:
+    0 8px 24px rgba(30, 30, 46, 0.12),
+    0 2px 6px rgba(30, 30, 46, 0.06);
+}
+
+.pwa-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.pwa-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pwa-banner-copy strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.pwa-banner-copy span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pwa-btn-install {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--brand-teal);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.pwa-btn-install:hover {
+  background: var(--brand-teal-dark);
+}
+
+.pwa-btn-dismiss {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.pwa-btn-dismiss:hover {
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(30, 30, 46, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(30, 30, 46, 0.22);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-app-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.modal-head h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.modal-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background: var(--brand-rose-soft);
+  color: var(--brand-rose-dark);
+}
+
+.ios-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ios-steps li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.ios-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-purple);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-share-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  color: var(--brand-purple);
+  vertical-align: middle;
+}
+
+.modal-ok-btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
 /* ==========================================================================
    Toast de Confirmação
    ========================================================================== */
@@ -1071,7 +1329,7 @@ a.contact-item:hover {
   box-shadow: var(--shadow-hover);
   opacity: 0;
   pointer-events: none;
-  z-index: 100;
+  z-index: 120;
   transition:
     opacity 200ms var(--ease-out),
     transform 200ms var(--ease-out);
@@ -1080,6 +1338,12 @@ a.contact-item:hover {
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop {
+    align-items: center;
+  }
 }
 
 /* ==========================================================================
@@ -1100,6 +1364,11 @@ a.contact-item:hover {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
   }
 
   .logo-ppgsmi {
@@ -1148,6 +1417,19 @@ a.contact-item:hover {
   .portal-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .pwa-banner-inner {
+    flex-wrap: wrap;
+  }
+
+  .pwa-banner-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .pwa-btn-install {
+    flex: 1;
   }
 }
 
